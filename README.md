@@ -3,35 +3,32 @@
   <a href="https://github.com/NaderEmad9/log-analyzer" target="_blank">GitHub Repository</a>
 </h2>
 
-## Important note: 
-
-**If you're struggling with this version, please try the flutter version here:** [Log Analyzer (Flutter Version)](https://github.com/NaderEmad9/log_app)
+There is also a [Flutter version](https://github.com/NaderEmad9/log_app) of this tool, which I wrote for its owner.
 
 
 ## Overview
 
-**Log Analyzer** is a modern, offline-first desktop and web application for analyzing log files. It features powerful search, filtering, categorization, and a beautiful UI with dark mode support.  
+**Log Analyzer** opens log files on your own device and lets you search and filter them, on the web or as a desktop app. The files are never uploaded.  
 Built with React, TypeScript, Tailwind CSS, shadcn/ui, and packaged for desktop with [Tauri](https://tauri.app/).
 
 ---
 
 ## Features
 
-- 📂 Drag & drop log file upload (supports `.log` and `.txt`)
-- 🔍 Full-text search across all logs
-- 🏷️ Categorization: Error, Warning, Success/Info
-- 🗓️ Date/time range filtering
-- 📊 Dashboard with stats and summaries
-- 🌙 Dark mode toggle
-- ⚡ Fast, offline-first (PWA + Tauri desktop)
-- 🖥️ Cross-platform: Web & Desktop (Windows, macOS, Linux)
-- 🧩 Modular, customizable React components
+- Open `.log` and `.txt` files by drag and drop or with the file picker
+- Search the text of all open logs
+- Lines sorted into error, warning and success/info
+- Filter by a range of dates and times
+- An overview with the numbers
+- Light and dark mode
+- Runs in the browser, or on the desktop with Tauri
+- Built for macOS and Windows
 
 ---
 
 ## Screenshots
 
-### 🌙 Dark Mode
+### Dark mode
 
 <div align="center">
   <img alt="Dark Mode Screenshot 1" src="./screenshots/dark2.png" width="600"/>
@@ -43,7 +40,7 @@ Built with React, TypeScript, Tailwind CSS, shadcn/ui, and packaged for desktop 
   <img alt="Dark Mode Screenshot 4" src="./screenshots/dark4.png" width="600"/>
 </div>
 
-### ☀️ Light Mode
+### Light mode
 
 <div align="center">
   <img alt="Light Mode Screenshot 1" src="./screenshots/light2.png" width="600"/>
@@ -71,10 +68,7 @@ Built with React, TypeScript, Tailwind CSS, shadcn/ui, and packaged for desktop 
   - **macOS:**
     - [Rust & Cargo](https://www.rust-lang.org/tools/install)
     - Xcode Command Line Tools (`xcode-select --install`)
-  - **Linux:**
-    - [Rust & Cargo](https://www.rust-lang.org/tools/install)
-    - `libwebkit2gtk-4.0-dev`, `build-essential`, `curl`, `wget`, `libssl-dev`, `libgtk-3-dev`, `libayatana-appindicator3-dev`, `librsvg2-dev`
-  - See [Tauri's official guide](https://tauri.app/v1/guides/getting-started/prerequisites/) for more details.
+  - See [Tauri's official guide](https://v2.tauri.app/start/prerequisites/) for more details.
 
 ### Installation (Web)
 
@@ -84,26 +78,27 @@ cd log-analyzer
 npm install
 npm run dev
 ```
-Open [http://localhost:5173](http://localhost:5173) in your browser.
+Open [http://localhost:8080](http://localhost:8080) in your browser.
 
 ### Installation (Desktop via Tauri)
 
 1. **Install Tauri prerequisites**  
-   See [Tauri's official guide](https://tauri.app/v1/guides/getting-started/prerequisites/).
+   See [Tauri's official guide](https://v2.tauri.app/start/prerequisites/).
 
 2. **Install dependencies**
    ```sh
    npm install
+   npm install --save-dev @tauri-apps/cli@2
    ```
 
 3. **Run in development mode**
    ```sh
-   npm run tauri dev
+   npx tauri dev
    ```
 
 4. **Build desktop app**
    ```sh
-   npm run tauri build
+   npx tauri build
    ```
    The installer/binary will be in the `src-tauri/target/release` directory.
 
@@ -111,7 +106,7 @@ Open [http://localhost:5173](http://localhost:5173) in your browser.
 
 ## Usage
 
-- Upload one or more log files via drag & drop or file picker.
+- Open one or more log files by drag and drop or with the file picker.
 - Use the dashboard to filter by error/warning/success.
 - Search logs instantly.
 - Filter by date/time range.
